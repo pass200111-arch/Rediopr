@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rediopro</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{background:#0b0b0b;color:#fff;font-family:-apple-system,Arial;margin:0;padding:14px}
+h1{text-align:center;font-size:22px}
+nav{display:flex;justify-content:center;gap:8px;margin:12px 0}
+button{padding:10px 14px;border-radius:18px;border:none;background:#00ff99;font-weight:600}
+.section{display:none}
+.item{background:#1a1a1a;margin:10px 0;padding:14px;border-radius:14px}
+small{color:#aaa}
+audio{width:100%;margin:12px 0}
+</style>
+</head>
+<body>
+
+<h1>📻 Rediopro</h1>
+
+<nav>
+<button onclick="show('radio')">Radio</button>
+<button onclick="show('podcasts')">Podcasts</button>
+</nav>
+
+<audio id="player" controls playsinline></audio>
+
+<div id="radio" class="section">
+<h3>Live Radio</h3>
+
+<div class="item" onclick="play('https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8')">
+AIR Hindi News <small>(HI)</small>
+</div>
+
+<div class="item" onclick="play('https://stream.live.vc.bbcmedia.co.uk/bbc_world_service')">
+BBC World Service <small>(EN)</small>
+</div>
+
+<div class="item" onclick="play('https://npr-ice.streamguys1.com/live.mp3')">
+NPR News <small>(EN)</small>
+</div>
+
+<div class="item" onclick="play('https://stream.radioparadise.com/mp3-128')">
+Radio Paradise <small>(Music)</small>
+</div>
+
+<div class="item" onclick="play('https://ice1.somafm.com/groovesalad-128-mp3')">
+SomaFM – Groove Salad <small>(Music)</small>
+</div>
+</div>
+
+<div id="podcasts" class="section">
+<h3>Podcasts</h3>
+
+<div class="item" onclick="play('https://podcasts.files.bbci.co.uk/p02nq0gn.mp3')">
+BBC Global News Podcast <small>(EN)</small>
+</div>
+
+<div class="item" onclick="play('https://podcasts.files.bbci.co.uk/p0dtczf0.mp3')">
+BBC Hindi Podcast <small>(HI)</small>
+</div>
+
+<div class="item" onclick="play('https://chrt.fm/track/9E6E/traffic.megaphone.fm/NPR5968500061.mp3')">
+NPR News Now <small>(EN)</small>
+</div>
+
+<div class="item" onclick="play('https://traffic.megaphone.fm/PLANETMONEY.mp3')">
+Planet Money <small>(EN)</small>
+</div>
+
+<div class="item" onclick="play('https://traffic.megaphone.fm/HIDDENBRAIN.mp3')">
+Hidden Brain <small>(EN)</small>
+</div>
+</div>
+
+<script>
+const p=document.getElementById('player');
+function play(url){p.src=url;p.play().catch(()=>alert('Tap play ▶️'));}
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+show('radio');
+</script>
+
+</body>
+</html>
